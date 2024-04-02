@@ -1,5 +1,5 @@
 {
-  "name": "@gaoding/ho-oh",
+  "name": "@gaoding/ho-oh-esm",
   "version": "0.2.3-beta.1",
   "description": "nodejs process daemon plugin",
   "main": "dist/index.js",
