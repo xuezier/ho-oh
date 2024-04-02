@@ -1,7 +1,6 @@
 import { EventEmitter } from 'events';
 import { Options } from "./type/Options";
 import { WorkerMessenger } from "./messenger/WorkerMessenger";
-import * as esm from 'esm';
 import { Logger } from '../util/logger';
 /**
  * Worker 类用于管理工作子进程的操作，包括消息处理、钩子函数运行等。
@@ -30,17 +29,7 @@ export class Worker {
         await this.messenger.runHooks('beforeLoad');
         // 导入指定的模块
         let r: any;
-        try {
-            r = await import(dispatch);
-        }
-        catch (e) {
-            if(e.code === 'ERR_REQUIRE_ESM'){
-                const esmRequire = esm(module);
-                r = await esmRequire(dispatch);
-            }
-            else
-                throw e;
-        }
+        r = await import(dispatch);
 
         // 如果导入的模块是一个函数，则执行该函数
         if (typeof r === 'function')

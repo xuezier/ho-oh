@@ -1,6 +1,6 @@
 {
-  "name": "@gaoding/ho-oh-esm",
-  "version": "0.2.2",
+  "name": "@gaoding/ho-oh",
+  "version": "0.2.3-beta.1",
   "description": "nodejs process daemon plugin",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
@@ -9,7 +9,7 @@
     "hooh": "dist/bin/ho-on.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "rm -rf dist && rollup -c rollup.config.mjs",
     "build:watch": "tsc -w -p tsconfig.json",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -31,11 +31,25 @@
     {
       "email": "tunan@gaoding.com",
       "name": "tunan"
+    },
+    {
+      "email": "qingtong@gaoding.com",
+      "name": "qingtong"
     }
   ],
   "dependencies": {
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^15.2.3",
     "commander": "^11.1.0",
     "esm": "^3.2.25",
-    "mkdirp": "^3.0.1"
+    "mkdirp": "^3.0.1",
+    "rollup": "^4.13.2",
+    "rollup-plugin-json": "^4.0.0",
+    "rollup-plugin-typescript2": "^0.36.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry-npm.gaoding.com"
   }
 }

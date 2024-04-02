@@ -1,5 +1,4 @@
 import * as os from 'os';
-import * as path from 'path';
 import * as fs from 'fs';
 import * as assert from 'assert';
 
@@ -10,10 +9,10 @@ import * as helper from './helper';
 import { start } from './start';
 import { stop } from './stop';
 import { CHECK_TIMEOUT, TITLE } from '../constants/Command';
-const pkg = require(path.resolve(__dirname, '../../../package.json'));
+import { version }from '../../../package.json';
 
 export class Program {
-    program = program.version(pkg.version);
+    program = program.version(version);
 
     private _cwd = process.cwd();
     get cwd() {

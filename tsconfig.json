@@ -5,7 +5,7 @@
         "reactNamespace": "hooh",
         "declaration": true,
         "target": "es2017",
-        "module": "commonjs",
+        "module": "ESNext",
         "moduleResolution": "node",
         "strict": true,
         "noImplicitAny": false,
@@ -13,6 +13,9 @@
         "emitDecoratorMetadata": true,
         "allowJs": false,
         "pretty": true,
+        "rootDirs": [
+            "src",
+        ],
         "noEmitOnError": false,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
@@ -20,6 +23,7 @@
         "allowUnusedLabels": false,
         "strictPropertyInitialization": false,
         "noFallthroughCasesInSwitch": true,
+        "declarationDir": "dist",
         "skipLibCheck": true,
         "skipDefaultLibCheck": true,
         "inlineSourceMap": true,
@@ -28,7 +32,7 @@
         "outDir": "dist"
     },
     "include": [
-        "src/bin"
+        "src/index.ts"
     ],
     "exclude": [
         "test",
