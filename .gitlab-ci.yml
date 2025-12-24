@@ -14,4 +14,4 @@ publish:
     - echo "//registry-npm.gaoding.com/:_authToken=${NPM_TOKEN}" > .npmrc  # 将 NPM token 写入 .npmrc
     - NODE_ENV=development pnpm install
     - pnpm run build
-    - pnpm publish --registry https://registry-npm.gaoding.com  # 发布到私有仓库
+    - npm publish --registry https://registry-npm.gaoding.com  # 发布到私有仓库
