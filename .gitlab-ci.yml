@@ -1,0 +1,17 @@
+image: gaoding-registry-vpc.cn-hangzhou.cr.aliyuncs.com/gaodingx/base-image:node-20-gitlab-runner
+
+stages:
+  - publish
+
+# 发布阶段，发布 NPM 包到私有仓库
+publish:
+  tags:
+    - common  # 仅限在 "common" 标签的 Runner 上执行
+  stage: publish
+  before_script:
+    - npm i -g pnpm
+  script:
+    - echo "//registry-npm.gaoding.com/:_authToken=${NPM_TOKEN}" > .npmrc  # 将 NPM token 写入 .npmrc
+    - NODE_ENV=development pnpm install
+    - pnpm run build
+    - pnpm publish --registry https://registry-npm.gaoding.com  # 发布到私有仓库

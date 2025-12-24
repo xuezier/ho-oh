@@ -129,12 +129,9 @@ export async function start(params: {
             if(process.listenerCount(event) === 0)
                 process.on(event, async() => {
                     signal = event;
-                    process.exit(0);
+                    Logger.debug(util.format('Kill child %s with %s', child.pid, signal));
+                    child.kill(signal);
                 });
-        });
-        process.once('exit', () => {
-            Logger.debug(util.format('Kill child %s with %s', child.pid, signal));
-            child.kill(signal);
         });
     }
 }
